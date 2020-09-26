@@ -2,7 +2,7 @@
 
 ## Ecore Metamodel
 
-### ecore:EPackage
+### EPackage
     vocabulary = new Vocabulary
     vocabulary.iri = ePackage.nsURI
     vocabulary.prefix = ePackage.name
