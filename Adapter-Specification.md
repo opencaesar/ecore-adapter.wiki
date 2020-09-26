@@ -8,7 +8,7 @@
     vocabulary.prefix = ePackage.name
     vocabulary.separator = #
     vocabulary.ownedImports = OWL.iri + (iris of all referenced EPackages)
-    vocabulary.ownedMembers = map(ePackage.eClassifiers) + map(ePackage.eClassifiers.eStructuralFeatures)
+    vocabulary.ownedMembers = map(ePackage.eClassifiers) + map(ePackage.eClassifiers.filter(EClass).eStructuralFeatures)
 
 ### EClass
     if (eClass.isAbstract or eClass.isInterface and all eClass.eSuperClasses are also so)
@@ -33,23 +33,49 @@
 
 ### EAttribute
     property = new ScalarProperty
-    property.name = eAttribute.name
+    if (eAttribute.name collides with that of another EStructuralFeature in the EPackage)
+         property.name = eAttribute.name + '_' + eAttribute.eContainingClass.name
+    else
+         property.name = eAttribute.name
     property.domain = map(eAttribute.eContainingClass)
     property.range = map(eAttribute.eAttributeType)
+    property.functional = (eAttribute.getUpperBound == 1)
 
 ### EReference
     entity = new EntityRelation
-    entity.name = firstCapital(eReference.name)+'Relation'
+    if (eReference.name collides with that of another EStructuralFeature in the EPackage)
+         entity.name = firstCapital(eReference.name) + '_' + eReference.eContainingClass.name + '_Reference'
+    else
+        property.name = firstCapital(eReference.name) + '_Reference'
     entity.source = map(eReference.eContainingClass)
     entity.target = map(eReference.eReferenceType)
     entity.forward = new ForwardRelation
-    entity.forward.name = eReference.name
+    if (eReference.name collides with that of another EStructuralFeature in the EPackage)
+        entity.forward.name = eReference.name + '_' + eReference.eContainingClass.name
+    else
+        entity.forward.name = eReference.name
     if (eReference.eOpposite != null) {
         entity.reverse = new ReversedRelation
-        entity.reverse.name = eReference.eOpposite.name
+        if (eReference.eOppposite.name collides with that of another EStructuralFeature in the EPackage)
+            entity.reverse.name = eReference.eOpposite.name + '_' + eReference.eOpposite.eContainingClass.name
+        else
+            entity.reverse.name = eReference.eOpposite.name
+    }
+    entity.functional = (eReference.getUpperBound == 1)
+
+    **CAVEATS**: 
+
+    map an eReference only if (eReference.eOpposite != null) and the following is true {
+        if eReference.eIsContainer == true
+        else if eReference.upperBound < eReference.eOpposite.upperBound
+        else if eReference.name < eReference.eOpposite.name
+        else if eReference.eContainingClass.name < eReference.eOpposite.eContainingClass.name
+        else if eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI
     }
 
 ## Ecore Annotations
+
+## OML Annotations
 
 ## UML Annotations
 
