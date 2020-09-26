@@ -63,7 +63,7 @@
     }
     entity.functional = (eReference.getUpperBound == 1)
 
-    **CAVEATS**: 
+    CAVEATS: 
 
     map an eReference only if (eReference.eOpposite != null) and the following is true {
         if eReference.eIsContainer == true
