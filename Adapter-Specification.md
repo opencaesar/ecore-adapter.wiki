@@ -9,6 +9,8 @@
     vocabulary.separator = #
     vocabulary.ownedImports = OWL.iri + (iris of all referenced EPackages)
     vocabulary.ownedMembers = map(ePackage.eClassifiers) + map(ePackage.eClassifiers.filter(EClass).eStructuralFeatures)
+    ANNOTATIONS
+    dc:title "vocabulary.prefix"
 
 ### EClass
     if (eClass.isAbstract or eClass.isInterface and all eClass.eSuperClasses are also so)
@@ -17,11 +19,15 @@
         entity = new Concept
     entity.name = eClass.name
     entity.ownedSpecializedTerms = map(eClass.eSuperClasses)
+    ANNOTATIONS
+    rdfs:label "toLabel(entity.name)"
 
 ### EEnum
     enum = new EnumeratedScalar
     enum.name = eEnum.name
     enum.ownedLiterals = map(eEnum.literals)
+    ANNOTATIONS
+    rdfs:label "toLabel(enum.name)"
 
 ### EEnumLiteral
     literal = new QuotedLiteral
@@ -30,6 +36,8 @@
 ### EDataType
     scalar = new FacetedScalar
     scalar.name = eDataType.name
+    ANNOTATIONS
+    rdfs:label "toLabel(scalar.name)"
 
 ### EAttribute
     property = new ScalarProperty
@@ -40,6 +48,8 @@
     property.domain = map(eAttribute.eContainingClass)
     property.range = map(eAttribute.eAttributeType)
     property.functional = (eAttribute.getUpperBound == 1)
+    ANNOTATIONS
+    rdfs:label "toLabel(property.name)"
 
 ### EReference
     entity = new EntityRelation
@@ -49,19 +59,27 @@
         property.name = firstCapital(eReference.name) + '_Reference'
     entity.source = map(eReference.eContainingClass)
     entity.target = map(eReference.eReferenceType)
+    entity.functional = (eReference.getUpperBound == 1)
+    ANNOTATIONS
+    rdfs:label "toLabel(entity.name)"
+   
     entity.forward = new ForwardRelation
     if (eReference.name collides with that of another EStructuralFeature in the EPackage)
         entity.forward.name = eReference.name + '_' + eReference.eContainingClass.name
     else
         entity.forward.name = eReference.name
+    ANNOTATIONS
+    rdfs:label "toLabel(entity.forward.name)"
+   
     if (eReference.eOpposite != null) {
         entity.reverse = new ReversedRelation
         if (eReference.eOppposite.name collides with that of another EStructuralFeature in the EPackage)
             entity.reverse.name = eReference.eOpposite.name + '_' + eReference.eOpposite.eContainingClass.name
         else
             entity.reverse.name = eReference.eOpposite.name
+        ANNOTATIONS
+        rdfs:label "toLabel(entity.reverse.name)"
     }
-    entity.functional = (eReference.getUpperBound == 1)
 
     CAVEATS: 
 
