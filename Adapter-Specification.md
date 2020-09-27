@@ -83,7 +83,7 @@
 
     CAVEATS: 
 
-    map an eReference only if (eReference.eOpposite != null) and the following is true {
+    map an eReference only if eReference.eOpposite == null or the following is true {
         if eReference.eIsContainer == true
         else if eReference.upperBound < eReference.eOpposite.upperBound
         else if eReference.name < eReference.eOpposite.name
