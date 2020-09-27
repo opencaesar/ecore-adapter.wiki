@@ -1,6 +1,6 @@
-## Ecore Metamodel
+# Ecore Metamodel
 
-### EPackage
+## EPackage
     vocabulary = new Vocabulary
     vocabulary.iri = ePackage.nsURI
     vocabulary.prefix = ePackage.name
@@ -10,7 +10,7 @@
     ANNOTATIONS
     dc:title "vocabulary.prefix"
 
-### EClass
+## EClass
     if (eClass.isAbstract or eClass.isInterface and all eClass.eSuperClasses are also so)
         entity = new Aspect
     else
@@ -20,24 +20,24 @@
     ANNOTATIONS
     rdfs:label "toLabel(entity.name)"
 
-### EEnum
+## EEnum
     enum = new EnumeratedScalar
     enum.name = eEnum.name
     enum.ownedLiterals = map(eEnum.literals)
     ANNOTATIONS
     rdfs:label "toLabel(enum.name)"
 
-### EEnumLiteral
+## EEnumLiteral
     literal = new QuotedLiteral
     literal.value = eLiteral.name
 
-### EDataType
+## EDataType
     scalar = new FacetedScalar
     scalar.name = eDataType.name
     ANNOTATIONS
     rdfs:label "toLabel(scalar.name)"
 
-### EAttribute
+## EAttribute
     property = new ScalarProperty
     if (eAttribute.name collides with that of another EStructuralFeature in the EPackage)
          property.name = eAttribute.name + '_' + eAttribute.eContainingClass.name
@@ -49,7 +49,7 @@
     ANNOTATIONS
     rdfs:label "toLabel(property.name)"
 
-### EReference
+## EReference
     if !isMappable(eReference) return;
 
     entity = new EntityRelation
@@ -90,21 +90,23 @@
            eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI;
     }
 
-## OML Annotations (http://opencaesar.io/oml)
+# OML Annotations (http://opencaesar.io/oml)
 
-### isRelationEntity (on EClass)
+## isRelationEntity (on EClass)
     Flags that the eClass should be mapped to a RelationEntity. It has to be coupled with flagging one of the class's (direct or inherited) EReferences isForward and another as isReverse.
 
-### isForward (on EReference)
+## isForward (on EReference)
     Flags the eReference as a forward relation (and not as a RelationEntity) of another RelationEntity
 
-### isReverse (on EReference)
+## isReverse (on EReference)
     Flags the eReference as a reverse relation (and not as a RelationEntity) of another RelationEntity
 
-## GenModel Annotations (http://www.eclipse.org/emf/2002/GenModel)
+# Ecore Annotations (http:///org/eclipse/emf/ecore/util/ExtendedMetaData)
 
-### documentation (on ENamedElement)
+# GenModel Annotations (http://www.eclipse.org/emf/2002/GenModel)
+
+## documentation (on ENamedElement)
     Maps to dc:description "value" annotation placed on the named element
 
-## UML Annotations
+# UML Annotations
 
