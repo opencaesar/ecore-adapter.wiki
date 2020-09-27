@@ -7,7 +7,7 @@
     vocabulary.separator = #
     vocabulary.ownedImports = OWL.iri + (iris of all referenced EPackages)
     vocabulary.ownedMembers = map(ePackage.eClassifiers) + map(ePackage.eClassifiers.filter(EClass).eStructuralFeatures)
-    vocabulary.addAnnotation(dc:title, vocabulary.prefix)
+    vocabulary.ownedAnnotation += createAnnotation(dc:title, vocabulary.prefix)
 
 ## EClass
     if (eClass.isAbstract or eClass.isInterface and all eClass.eSuperClasses are also so)
@@ -16,13 +16,13 @@
         entity = new Concept
     entity.name = eClass.name
     entity.ownedSpecializedTerms = map(eClass.eSuperClasses)
-    entity.addAnnotation(rdfs:label, toLabel(entity.name))
+    entity.ownedAnnotation += createAnnotation(rdfs:label, toLabel(entity.name))
 
 ## EEnum
     enum = new EnumeratedScalar
     enum.name = eEnum.name
     enum.ownedLiterals = map(eEnum.literals)
-    enum.addAnnotation(rdfs:label, toLabel(enum.name))
+    enum.ownedAnnotation += creatAnnotation(rdfs:label, toLabel(enum.name))
 
 ## EEnumLiteral
     literal = new QuotedLiteral
@@ -31,7 +31,7 @@
 ## EDataType
     scalar = new FacetedScalar
     scalar.name = eDataType.name
-    scalar.addAnnotation(rdfs:label, toLabel(scalar.name))
+    scalar.ownedAnnotation += createAnnotation(rdfs:label, toLabel(scalar.name))
 
 ## EAttribute
     property = new ScalarProperty
@@ -42,7 +42,7 @@
     property.domain = map(eAttribute.eContainingClass)
     property.range = map(eAttribute.eAttributeType)
     property.functional = (eAttribute.getUpperBound == 1)
-    property.addAnnotation(rdfs:label, toLabel(property.name))
+    property.ownedAnnotation += createAnnotation(rdfs:label, toLabel(property.name))
 
 ## EReference
     if !isMappable(eReference) return;
@@ -55,14 +55,14 @@
     entity.source = map(eReference.eContainingClass)
     entity.target = map(eReference.eReferenceType)
     entity.functional = (eReference.getUpperBound == 1)
-    entity.addAnnotation(rdfs:label, toLabel(entity.name))
+    entity.ownedAnnotation += createAnnotation(rdfs:label, toLabel(entity.name))
    
     entity.forward = new ForwardRelation
     if (eReference.name collides with that of another EStructuralFeature in the EPackage)
         entity.forward.name = eReference.name + '_' + eReference.eContainingClass.name
     else
         entity.forward.name = eReference.name
-    entity.forward.addAnnotation(rdfs:label, toLabel(entity.forward.name))
+    entity.forward.ownedAnnotation += createAnnotation(rdfs:label, toLabel(entity.forward.name))
    
     if (eReference.eOpposite != null) {
         entity.reverse = new ReversedRelation
@@ -70,7 +70,7 @@
             entity.reverse.name = eReference.eOpposite.name + '_' + eReference.eOpposite.eContainingClass.name
         else
             entity.reverse.name = eReference.eOpposite.name
-        entity.reverse.addAnnotation(rdfs:label, toLabel(entity.reverse.name))
+        entity.reverse.ownedAnnotation += createAnnotation(rdfs:label, toLabel(entity.reverse.name))
     }
     // ------
     function boolean isMappable(eReference) {
