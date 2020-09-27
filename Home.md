@@ -1,1 +1,1 @@
-Welcome to the ecore-adapter wiki!
+[Adapter Specification](Adapter Specification.md)
