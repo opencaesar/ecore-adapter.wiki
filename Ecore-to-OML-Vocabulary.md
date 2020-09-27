@@ -23,6 +23,7 @@
     for (eReference: eClass.eReferences.filter(lowerBound > 0 || upperBound > 1) {
         entity.ownedRestrictions += createRelationCardinalityRestriction(eReference)
     }
+    entity.ownedKeys = createKey(eClass.eAttributes.filter(a|a.isId))
 
 ## EEnum
     enum = new EnumeratedScalar
