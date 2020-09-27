@@ -20,6 +20,9 @@
     for (eAttribute: eClass.eAttributes.filter(lowerBound > 0 || upperBound > 1) {
         entity.ownedRestrictions += createScalarPropertyCardinalityRestriction(eAttribute)
     }
+    for (eReference: eClass.eReferences.filter(lowerBound > 0 || upperBound > 1) {
+        entity.ownedRestrictions += createRelationCardinalityRestriction(eReference)
+    }
 
 ## EEnum
     enum = new EnumeratedScalar
