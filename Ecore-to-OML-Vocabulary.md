@@ -5,9 +5,9 @@
     vocabulary.iri = ePackage.nsURI
     vocabulary.prefix = ePackage.name
     vocabulary.separator = '#'
+    vocabulary.ownedAnnotation += createAnnotation(dc:title, vocabulary.prefix)
     vocabulary.ownedImports = OWL.iri + (iris of all referenced EPackages)
     vocabulary.ownedMembers = map(ePackage.eClassifiers) + map(ePackage.eClassifiers.filter(EClass).eStructuralFeatures)
-    vocabulary.ownedAnnotation += createAnnotation(dc:title, vocabulary.prefix)
 
 ## EClass
     if (eClass.isAbstract or eClass.isInterface and all eClass.eSuperClasses are also so)
@@ -15,8 +15,11 @@
     else
         entity = new Concept
     entity.name = eClass.name
-    entity.ownedSpecializedTerms = map(eClass.eSuperClasses)
     entity.ownedAnnotation += createAnnotation(rdfs:label, toLabel(entity.name))
+    entity.ownedSpecializedTerms = map(eClass.eSuperClasses)
+    for (eAttribute: eClass.eAttributes.filter(lowerBound > 0 || upperBound > 1) {
+        entity.ownedRestrictions += createScalarPropertyCardinalityRestriction(eAttribute)
+    }
 
 ## EEnum
     enum = new EnumeratedScalar
@@ -100,3 +103,11 @@
 
 # UML Annotations
 
+## duplicates (on EClass)
+    for (duplicate : Set<EStructuralFeatures>) {
+        original = <find a feature (or another duplicate) with the same name in the nearest superclass of the EClass>
+        if duplicate.type != original.type)
+            placeAllRangeRestrictionOnEntity(original, duplicate)
+        if (duplicate.lowerBound != original.lowerBound || duplicate.upperBound != original.upperBound)
+            placeCardinalityRestrictionOnEntity(original, duplicate)
+    }
