@@ -1,1 +1,1 @@
-[Adapter Specification](Adapter-Specification.md)
+[Adapter Specification](Adapter-Specification)
