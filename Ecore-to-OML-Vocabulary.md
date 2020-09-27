@@ -93,8 +93,6 @@
 ## isReverse (on EReference)
     Flags the eReference as a reverse relation (and not as a RelationEntity) of another RelationEntity
 
-# Ecore Annotations
-
 # GenModel Annotation
 
 ## documentation (on ENamedElement)
