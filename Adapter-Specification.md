@@ -105,7 +105,7 @@
 ## GenModel Annotations (http://www.eclipse.org/emf/2002/GenModel)
 
 ### documentation (on ENamedElement)
-    Maps to dc:description annotation value the placed on the named element
+    Maps to dc:description "value" annotation placed on the named element
 
 ## UML Annotations
 
