@@ -3,7 +3,7 @@
 ## EPackage
     vocabulary = new Vocabulary
     vocabulary.iri = ePackage.nsURI
-    vocabulary.prefix = ePackage.name
+    vocabulary.prefix = ePackage.nsPrefix
     vocabulary.separator = '#'
     vocabulary.ownedAnnotations += createAnnotation(dc:title, vocabulary.prefix)
     vocabulary.ownedImports = OWL.iri + (iris of all referenced EPackages)
