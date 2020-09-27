@@ -4,7 +4,7 @@
     vocabulary = new Vocabulary
     vocabulary.iri = ePackage.nsURI
     vocabulary.prefix = ePackage.name
-    vocabulary.separator = #
+    vocabulary.separator = '#'
     vocabulary.ownedImports = OWL.iri + (iris of all referenced EPackages)
     vocabulary.ownedMembers = map(ePackage.eClassifiers) + map(ePackage.eClassifiers.filter(EClass).eStructuralFeatures)
     vocabulary.ownedAnnotation += createAnnotation(dc:title, vocabulary.prefix)
