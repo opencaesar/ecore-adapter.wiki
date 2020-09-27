@@ -90,7 +90,7 @@
            eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI;
     }
 
-# OML Annotations (http://opencaesar.io/oml)
+# OML Annotations
 
 ## isRelationEntity (on EClass)
     Flags that the eClass should be mapped to a RelationEntity. It has to be coupled with flagging one of the class's (direct or inherited) EReferences isForward and another as isReverse.
@@ -101,9 +101,9 @@
 ## isReverse (on EReference)
     Flags the eReference as a reverse relation (and not as a RelationEntity) of another RelationEntity
 
-# Ecore Annotations (http:///org/eclipse/emf/ecore/util/ExtendedMetaData)
+# Ecore Annotations
 
-# GenModel Annotations (http://www.eclipse.org/emf/2002/GenModel)
+# GenModel Annotation
 
 ## documentation (on ENamedElement)
     Maps to dc:description "value" annotation placed on the named element
