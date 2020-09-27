@@ -1,1 +1,1 @@
-[Adapter Specification](Adapter-Specification)
+[Ecore to OML Vocabulary](Ecore-to-OML-Vocabulary)
