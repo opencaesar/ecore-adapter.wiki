@@ -86,7 +86,7 @@
     function boolean isMappable(eReference) {
         return eReference.eOpposite == null ||
            eReference.eIsContainer == true ||
-           eReference.upperBound < eReference.eOpposite.upperBound || // notice that * is represented as -1 in Ecore
+           isLessThan(eReference.upperBound, eReference.eOpposite.upperBound) || // notice that upperBound * is encoded as -1
            eReference.name < eReference.eOpposite.name ||
            eReference.eContainingClass.name < eReference.eOpposite.eContainingClass.name ||
            eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI;
