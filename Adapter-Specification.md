@@ -73,9 +73,18 @@
         else if eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI
     }
 
-## Ecore Annotations
-
 ## OML Annotations
+
+### isRelationEntity (on EClass)
+     Flags that the eClass should be mapped to a RelationEntity. It has to be coupled with flagging one of the class's (direct or inherited) EReferences as foreward and one as reverse of the RelationEntity.
+
+### isForward (on EReference)
+     Flags the eReference as a forward relation (and not as a RelationEntity) of another RelationEntity
+
+### isReverse (on EReference)
+     Flags the eReference as a reverse relation (and not as a RelationEntity) of another RelationEntity
+
+## Ecore Annotations
 
 ## UML Annotations
 
