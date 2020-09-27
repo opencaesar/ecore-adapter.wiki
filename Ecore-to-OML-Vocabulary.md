@@ -1,5 +1,3 @@
-# Ecore to OML Vocabulary
-
 ## Ecore Metamodel
 
 ### EPackage
