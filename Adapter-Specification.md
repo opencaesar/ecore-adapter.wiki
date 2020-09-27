@@ -52,6 +52,8 @@
     rdfs:label "toLabel(property.name)"
 
 ### EReference
+    if !isMappable(eReference) return;
+
     entity = new EntityRelation
     if (eReference.name collides with that of another EStructuralFeature in the EPackage)
          entity.name = firstCapital(eReference.name) + '_' + eReference.eContainingClass.name + '_Reference'
@@ -80,15 +82,14 @@
         ANNOTATIONS
         rdfs:label "toLabel(entity.reverse.name)"
     }
-
-    CAVEATS: 
-
-    map an eReference only if eReference.eOpposite == null or the following is true {
-        if eReference.eIsContainer == true
-        else if eReference.upperBound < eReference.eOpposite.upperBound
-        else if eReference.name < eReference.eOpposite.name
-        else if eReference.eContainingClass.name < eReference.eOpposite.eContainingClass.name
-        else if eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI
+    // ------
+    function boolean isMappable(eReference) {
+        return eReference.eOpposite == null ||
+           eReference.eIsContainer == true ||
+           eReference.upperBound < eReference.eOpposite.upperBound || // notice that * is represented as -1 in Ecore
+           eReference.name < eReference.eOpposite.name ||
+           eReference.eContainingClass.name < eReference.eOpposite.eContainingClass.name ||
+           eReference.eContainingClass.ePackage.nsURI < eReference.eOpposite.eContainingClass.ePackage.nsURI;
     }
 
 ## OML Annotations (http://opencaesar.io/oml)
